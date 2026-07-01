@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Ahmed Emad Portfolio - Windows XP Style">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="ahmed_emad_portfolio">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Ahmed Emad Portfolio</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      background-color: #245EDB; /* XP Blue */
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Tahoma', 'Segoe UI', sans-serif;
+    }
+
+    #loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #245EDB;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease-in-out;
+      color: white;
+    }
+
+    #loading-overlay.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .logo-container {
+      margin-bottom: 40px;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .subtitle {
+      font-size: 18px;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    /* XP Progress Bar */
+    .progress-container {
+      width: 200px;
+      height: 18px;
+      border: 2px solid #ccc;
+      border-radius: 4px;
+      padding: 2px;
+      background-color: transparent;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-bar {
+      display: flex;
+      width: fit-content;
+      animation: xp-slide 2s infinite linear;
+    }
+
+    .progress-block {
+      width: 12px;
+      height: 14px;
+      margin-right: 2px;
+      background: linear-gradient(to bottom, #3063ff 0%, #0030ad 50%, #3063ff 100%);
+      border-radius: 1px;
+    }
+
+    @keyframes xp-slide {
+      0% { transform: translateX(-60px); }
+      100% { transform: translateX(200px); }
+    }
+
+    .loading-text {
+      margin-top: 15px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-overlay">
+    <div class="logo-container">
+      <!-- Inline SVG Windows XP-like Logo -->
+      <svg width="150" height="150" viewBox="0 0 100 100">
+        <path d="M10,10 Q30,5 50,15 L50,45 Q30,35 10,40 Z" fill="#F35325" />
+        <path d="M55,15 Q75,5 95,10 L95,40 Q75,35 55,45 Z" fill="#81BC06" />
+        <path d="M10,45 Q30,40 50,50 L50,80 Q30,70 10,75 Z" fill="#05A6F0" />
+        <path d="M55,50 Q75,40 95,45 L95,75 Q75,70 55,80 Z" fill="#FFBA08" />
+      </svg>
+    </div>
+
+    <div class="title">Ahmed Emad Portfolio</div>
+    <div class="subtitle">Windows XP Edition</div>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-block"></div>
+        <div class="progress-block"></div>
+        <div class="progress-block"></div>
+      </div>
+    </div>
+
+    <div class="loading-text">Loading...</div>
+  </div>
+
+  <script>
+    function hideLoadingOverlay() {
+      var overlay = document.getElementById('loading-overlay');
+      if (overlay && !overlay.classList.contains('fade-out')) {
+        overlay.classList.add('fade-out');
+        setTimeout(function() {
+          overlay.remove();
+        }, 800);
+      }
+    }
+
+    // Monitor for Flutter initialization
+    window.addEventListener('load', function() {
+      var checkCount = 0;
+      var checkInterval = setInterval(function() {
+        checkCount++;
+        // Detect if Flutter has injected its view
+        if (document.querySelector('flutter-view') || checkCount > 200) {
+          hideLoadingOverlay();
+          clearInterval(checkInterval);
+        }
+      }, 100);
+    });
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
